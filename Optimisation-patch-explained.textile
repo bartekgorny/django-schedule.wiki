@@ -1,18 +1,18 @@
 The three parts of optimisation (dated April 27) are aimed at solving performance problem that django-schedule still has. When there are more events and occurrences, the problem becomes rather serious - after adding several one-time and recurring events the total time of processing request for a year calendar on my PC neared 1 minute (!).
 
-<b>Part 1</b>
+<b>Part 1</b>":":http://github.com/bartekgorny/django-schedule/commit/0e862715d20e0e62ade9c6190cc87b2a69c67ad2
 
 This is a pendant to the commit done by Tony on April 10 - initialising a Period with an occurrence_pool. The problem was that in most cases a Period is first initialised without occurrence_pool, so if we keep passing occurrence_pool we are passing None all the time. Hence a change - so that in get_months, get_weeks etc we pass a Period's occurrences to its child periods. This improves performance by nearly 90%.
 
-<b>Part 2:</b>
+<b>Part 2:</b>":":http://github.com/bartekgorny/django-schedule/commit/e12f09f0ef0667b76bd90e62a3d09f892aa78bd6
 
-If we calculated occurrences for period once, we can "cache" it for subsequent calls, so that we don't need to iterate through a potentially long list of occurrences in a pool only to find out there is no match for the current period.
+If we calculated occurrences for period once, we can cache it for subsequent calls, so that we don't need to iterate through a potentially long list of occurrences in a pool only to find out there is no match for the current period.
 
-<b>Part 3:</b>
+<b>Part 3:</b>":":http://github.com/bartekgorny/django-schedule/commit/b96b1abe391bb3546c437ad52aa6885c662fd57b
 
-The month_table tag got only a date as an argument, and had to instantiate Month object again (and without a pool), which was redundant becuase when rendering a page we already have months. The only different place was three-month table where we need to instantiate previous and next month, so there is an additional "shift" argument. (this patch also removes deprecated "uname" argument which is not used since the decoupling was done).
+The month_table tag got only a date as an argument, and had to instantiate Month object again (and without a pool), which was redundant becuase when rendering a page we already have months. The only different place was three-month table where we need to instantiate previous and next month, so there is an additional shift argument. (this patch also removes deprecated uname argument which is not used since the decoupling was done).
 
-<b>Part 4:</b>
+<b>Part 4:</b>":":http://github.com/bartekgorny/django-schedule/commit/4a47703e8dd1c6cc398ab69aea09dd79445108fd
 
 This template checks two conditions to see if it should render detail section of a day cell; by checking a simpler condition first we eliminate lots of redundant calls to has_occurrences.
 
