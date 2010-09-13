@@ -1,0 +1,3 @@
+This is a forked repository. Have a look at
+        "thauber's django-schedule wiki":/thauber/django-schedule
+        for more information.
