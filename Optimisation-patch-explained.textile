@@ -12,4 +12,8 @@ If we calculated occurrences for period once, we can "cache" it for subsequent c
 
 The month_table tag got only a date as an argument, and had to instantiate Month object again (and without a pool), which was redundant becuase when rendering a page we already have months. The only different place was three-month table where we need to instantiate previous and next month, so there is an additional "shift" argument. (this patch also removes deprecated "uname" argument which is not used since the decoupling was done).
 
-All this together reduced response time for year calendar from 52 seconds to about 1.2 sec.
+<b>Part 4:</b>
+
+This template checks two conditions to see if it should render detail section of a day cell; by checking a simpler condition first we eliminate lots of redundant calls to has_occurrences.
+
+All this together reduced response time for year calendar from 52 seconds to less then 1.1 sec.
