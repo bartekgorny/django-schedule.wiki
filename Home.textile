@@ -1,5 +1,37 @@
-This is a forked repository. Have a look at
-        "thauber's django-schedule wiki":/thauber/django-schedule
-        for more information.
+This is a fork of Tony Hauber's django-schedule. I joined the project some time ago; then Tony drifted away, and now I'm trying to keep it going.
 
-See [[Optimisation patch explained]] for detailed description of the four optimisation patches (of April 27th).
+There is no official release, but the code is pretty much mature. I'll tag some release soon.
+
+h1. Django-schedule
+
+A calendaring/scheduling application, featuring:
+
+ * one-time and recurring events
+ * calendar exceptions (occurrences changed or cancelled)
+ * occurrences accessible through Event API and Period API
+ * relations of events to generic objects
+ * ready to use, nice user interface
+ * view day, week, month, three months and year
+ * project sample which can be launched immediately and reused in your project
+
+h2. To try it out
+
+Clone the repo. Then:
+
+<pre>
+    cd project_sample
+    ln -s ../schedule
+    python manage.py syncdb
+    python manage.py load_sample_data
+    python manage.py runserver
+</pre>
+
+(use admin interface to log in)
+
+h2. To try the new AJAX user interface 
+
+Clone the repo, check out ajax_ui branch. Then do the above plus:
+
+<pre>
+    ln -s ../schedule_weekcal
+</pre>
