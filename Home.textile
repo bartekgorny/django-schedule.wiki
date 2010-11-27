@@ -14,6 +14,12 @@ A calendaring/scheduling application, featuring:
  * view day, week, month, three months and year
  * project sample which can be launched immediately and reused in your project
 
+h2. More documentation
+
+[[Rule configuration]] - about configuring simple and sophisticated recurrence rules.
+
+README and docs/.
+
 h2. To try it out
 
 Clone the repo. Then:
