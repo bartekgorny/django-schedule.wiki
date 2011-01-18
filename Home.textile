@@ -18,6 +18,8 @@ h2. More documentation
 
 [[Rule configuration]] - about configuring simple and sophisticated recurrence rules.
 
+[[Modifying events]] - discussion about implementation of modifying events which have persisted occurrences.
+
 README and docs/.
 
 h2. To try it out
