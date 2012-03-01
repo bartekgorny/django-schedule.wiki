@@ -1,6 +1,8 @@
-This is a fork of Tony Hauber's django-schedule. I joined the project some time ago; then Tony drifted away, and now I'm trying to keep it going.
+This is a fork of Tony Hauber's django-schedule.
 
-There is no official release, but the code is pretty much mature. I'll tag some release soon.
+h1. This branch is not maintained
+
+There is however a couple of active forks of it. Please examine the network graph to see what's going on, and merge for yourself what you like. Or volunteer as an integration branch maintainer.
 
 h1. Django-schedule
 
